@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elevate Social · Team Tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero"><div class="wrap top">
+  <div><div class="brand">Elevate Social</div><h1>Team Tracker</h1><div class="date" id="date"></div></div>
+  <div class="hbtns"><button class="btn ghost" id="bk">⬇ Backup</button><button class="btn ghost" id="rs">⬆ Restore</button><button class="btn ghost" id="plan">📅 Plan month</button><button class="btn pri" id="add">+ New task</button></div>
+</div></div>
+<main><div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="today" id="today"></div>
+  <div class="bar">
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="q" placeholder="Search tasks, clients, notes…" aria-label="Search">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="note" id="note" hidden></div>
+  <div id="view"></div>
+</div></main>
+
+<dialog id="dlg"><form class="fm" id="f" method="dialog">
+  <h3 id="dh">New task</h3>
+  <label class="w">Task<input id="title" required maxlength="140" placeholder="e.g. Diwali offer reel"></label>
+  <label>Client<input id="client" list="cl" maxlength="60" placeholder="Client or project"></label>
+  <label>Assigned to<input id="who" list="tm" required maxlength="40"></label>
+  <label>Type<select id="type"></select></label>
+  <label>Platform<select id="plat"></select></label>
+  <label>Due date<input id="due" type="date"></label>
+  <label>Priority<select id="pri"><option>Medium</option><option>High</option><option>Low</option></select></label>
+  <label class="w">Stage<select id="stage"></select></label>
+  <label class="w">Link (Drive, Canva, brief…)<input id="link" type="url" maxlength="300" placeholder="https://"></label>
+  <label class="w">Notes / caption / client feedback<textarea id="notes" maxlength="1500"></textarea></label>
+  <datalist id="cl"></datalist><datalist id="tm"></datalist>
+  <div class="acts"><button type="button" class="btn danger" id="del" hidden>Delete</button><span class="sp"></span><button type="button" class="btn" id="cancel">Cancel</button><button class="btn solid" type="submit">Save</button></div>
+</form></dialog>
+
+<dialog id="pdlg"><form class="fm" id="pf" method="dialog">
+  <h3>Plan monthly client calendar</h3>
+  <label>Client<input id="pclient" list="cl" required maxlength="60" placeholder="Client"></label>
+  <label>Month<input id="pmonth" type="month" required></label>
+  <label class="w">Default assignee<input id="pwho" list="tm" required maxlength="40"></label>
+  <div class="w kv">Pick what you post and on which days. Tasks land on the calendar and show up in “Today” on their date.</div>
+  <div class="w" id="rules"></div>
+  <button type="button" class="btn w" id="addrule">+ Add posting rule</button>
+  <label class="w" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="pskip" checked style="width:auto"> Skip dates before today</label>
+  <div class="w kv" id="ppreview"></div>
+  <div class="acts"><span class="sp"></span><button type="button" class="btn" id="pcancel">Cancel</button><button class="btn solid" type="submit">Create tasks</button></div>
+</form></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
